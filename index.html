@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Seizure Watch Dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>Seizure Watch</h1>
+<p class="sub" id="takeaway" aria-live="polite">Loading data…</p>
+<p class="small">Fixed data snapshot of 26 November 2026. It does not update by itself. For the latest reports use the <a href="https://glretief-ux.github.io/Seizure-watch-/">live Seizure Watch page</a>.</p>
+</header>
+
+<div class="bar">
+<select id="period" aria-label="Period">
+<option value="7">Last 7 days</option>
+<option value="30" selected>Last 30 days</option>
+<option value="all">All data</option>
+</select>
+<select id="category" aria-label="Category"><option value="">All categories</option></select>
+<span id="chip"></span>
+<button type="button" id="reset">Reset</button>
+</div>
+
+<div class="grid">
+<div class="card"><span class="small">Seizure events</span><span class="num" id="cEvents">—</span><span class="small" id="dEvents"></span></div>
+<div class="card"><span class="small">High risk (corrected)</span><span class="num" id="cHigh">—</span><span class="small" id="dHigh"></span></div>
+<div class="card"><span class="small">Container cases</span><span class="num" id="cCont">—</span><span class="small">Seized from or moving in a container</span></div>
+<div class="card"><span class="small">Insider signals</span><span class="num" id="cIns">—</span><span class="small">Port, airport, customs or police staff named</span></div>
+</div>
+
+<section class="card">
+<h2>Route map</h2>
+<div class="small">Circles are seizure places; bigger means more events. A dashed edge means the position is the country only. Lines run from origin to seizure to destination. Tap a circle or a line to open its news articles. <span id="mapNote"></span></div>
+<div class="bar">
+<label><input type="checkbox" id="highOnly" checked> High-risk routes only</label>
+<button type="button" id="zin" aria-label="Zoom in">+</button>
+<button type="button" id="zout" aria-label="Zoom out">−</button>
+<button type="button" id="zall">Whole world</button>
+</div>
+<div id="map">Loading map…</div>
+</section>
+
+<section class="card alert">
+<h2>Why High risk differs from the main Seizure Watch page</h2>
+<div id="fix">—</div>
+</section>
+
+<div class="two">
+<section class="card"><h2>Events per week</h2><div class="chart" id="wEvents"></div></section>
+<section class="card"><h2>High-risk events per week</h2><div class="chart" id="wHigh"></div></section>
+</div>
+<p class="small">Weekly charts start 21 Sep, after collection ramped up. The latest week is partial. They follow the category and country filters, not the period.</p>
+
+<div class="two">
+<section class="card"><h2>Top seizure countries</h2><div class="small">Events, then High risk. Tap a country to filter.</div><div id="countries"></div></section>
+<section class="card"><h2>What is rising</h2><div class="small">Country and category, against the previous period of equal length. Choose 7 or 30 days.</div><div class="scroll"><table><thead><tr><th>Country · category</th><th>Before</th><th>Now</th><th>Change</th></tr></thead><tbody id="movers"></tbody></table></div></section>
+</div>
+
+<section class="card"><h2>Priority cases to read first</h2><div class="small">Up to 15 High-risk events in this view, highest score first. Headlines open the source article.</div><div class="scroll"><table class="wide"><thead><tr><th>Event</th><th>Score</th><th>Headline</th><th>Country</th><th>Date</th><th>Why</th></tr></thead><tbody id="cases"></tbody></table></div></section>
+
+<div class="two">
+<section class="card"><h2>Routes with origin and destination</h2><div class="scroll"><table><thead><tr><th>Route</th><th>Events</th><th>High</th></tr></thead><tbody id="corridors"></tbody></table></div></section>
+<section class="card"><h2>How complete is this view?</h2><div class="small">Share of events where each detail was extracted.</div><div class="scroll"><table><thead><tr><th>Detail</th><th>Known (%)</th></tr></thead><tbody id="quality"></tbody></table></div></section>
+</div>
+
+<section class="card alert"><h2>Why there is no total-weight headline</h2><div id="weight">—</div></section>
+
+<p class="small">Compiled automatically from open-source news reports. Details can be wrong or incomplete: check the source article before relying on them. Map: Natural Earth, via world-atlas.</p>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
